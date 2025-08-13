@@ -1,0 +1,76 @@
+{
+  "name": "mac-continuity-bridge",
+  "version": "1.0.0",
+  "description": "macOS desktop app for Android-Mac continuity bridge",
+  "main": "src/main/main.js",
+  "homepage": "./",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:react\" \"npm run dev:electron\"",
+    "dev:react": "PORT=3001 react-scripts start",
+    "dev:electron": "NODE_ENV=development wait-on http://localhost:3001 && electron .",    "build": "react-scripts build",
+    "build:electron": "npm run build && electron-builder",
+    "dist": "npm run build && electron-builder --publish=never",
+    "start": "electron .",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "build": {
+    "appId": "com.continuity.bridge.mac",
+    "productName": "Android-Mac Bridge",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "build/**/*",
+      "src/main/**/*",
+      "src/backend/**/*",
+      "node_modules/**/*"
+    ],
+    "mac": {
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.utilities"
+    },
+    "dmg": {
+      "title": "Android-Mac Bridge",
+      "icon": "assets/icon.icns"
+    }
+  },
+  "dependencies": {
+    "electron": "^22.0.0",
+    "express": "^4.18.2",
+    "ws": "^8.14.2",
+    "multer": "^1.4.5-lts.1",
+    "clipboardy": "^3.0.0",
+    "node-notifier": "^10.0.1",
+    "qrcode": "^1.5.3",
+    "crypto-js": "^4.1.1",
+    "cors": "^2.8.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.8.1",
+    "react-webcam": "^7.1.1",
+    "jsqr": "^1.4.0",
+    "electron-store": "^8.1.0"
+  },
+  "devDependencies": {
+    "react-scripts": "5.0.1",
+    "electron-builder": "^24.6.4",
+    "concurrently": "^7.6.0",
+    "wait-on": "^7.0.1",
+    "tailwindcss": "^3.3.2",
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.24"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

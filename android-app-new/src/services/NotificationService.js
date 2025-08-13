@@ -86,17 +86,26 @@ class NotificationService {
   }
 
   // Method to send a test local notification (works in Expo Go)
-  static async sendTestNotification() {
+  static async sendTestNotification(customData = {}) {
     try {
+      const testData = {
+        title: "Test Android Notification",
+        body: "This simulates a real Android notification",
+        ...customData
+      };
+
       await Notifications.scheduleNotificationAsync({
         content: {
-          title: "Test Android Notification",
-          body: "This simulates a real Android notification",
-          data: { testNotification: true },
+          title: testData.title,
+          body: testData.body,
+          data: { 
+            testNotification: true,
+            ...testData
+          },
         },
         trigger: { seconds: 1 },
       });
-      console.log('Test notification scheduled');
+      console.log('Test notification scheduled:', testData);
     } catch (error) {
       console.warn('Failed to schedule test notification:', error);
     }

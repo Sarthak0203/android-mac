@@ -9,7 +9,7 @@ import {
   SafeAreaView 
 } from 'react-native';
 import { NotificationService } from '../services/NotificationService';
-import { WebSocketService } from '../services/WebSocketService';
+import WebSocketService from '../services/WebSocketService';
 
 const TestNotificationComponent = () => {
   const [isServiceInitialized, setIsServiceInitialized] = useState(false);

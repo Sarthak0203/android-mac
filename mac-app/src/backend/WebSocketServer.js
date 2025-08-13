@@ -369,6 +369,39 @@ class WebSocketServer extends EventEmitter {
   }
 
   /**
+   * Send test notification to Android device
+   */
+  sendTestNotificationToAndroid(notification) {
+    const androidClients = [];
+    this.clients.forEach((client, clientId) => {
+      if (client.authenticated && client.deviceType === 'android') {
+        androidClients.push(clientId);
+      }
+    });
+
+    if (androidClients.length === 0) {
+      console.warn('🔔 No authenticated Android clients to send test notification to');
+      return false;
+    }
+
+    const testNotificationMessage = {
+      type: 'test_notification',
+      notification: {
+        ...notification,
+        testNotification: true,
+        timestamp: Date.now(),
+      },
+    };
+
+    androidClients.forEach(clientId => {
+      this.sendToClient(clientId, testNotificationMessage);
+      console.log(`🔔 Sent test notification to Android client: ${clientId}`);
+    });
+
+    return true;
+  }
+
+  /**
    * Send audio routing request to Android device
    */
   sendAudioRoutingRequest(enabled, audioPort) {

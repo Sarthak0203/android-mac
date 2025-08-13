@@ -145,6 +145,10 @@ class WebSocketService {
         // Handle audio routing requests from Mac
         this.handleAudioRoutingRequest(message);
         break;
+      case 'test_notification':
+        // Handle test notifications from Mac
+        this.handleTestNotification(message);
+        break;
       case 'ping':
         this.sendMessage({ type: 'pong', timestamp: Date.now() });
         break;
@@ -234,6 +238,43 @@ class WebSocketService {
       console.log('🔊 Audio routing not supported in current configuration');
     } catch (error) {
       console.error('❌ Error handling audio routing request from Mac:', error);
+    }
+  }
+
+  static async handleTestNotification(message) {
+    // Handle test notifications sent from Mac
+    console.log('🔔 Test notification received from Mac:', message);
+    
+    try {
+      const notification = message.notification;
+      
+      // Create a formatted notification that matches the expected structure
+      const formattedNotification = {
+        packageName: 'com.test.macbridge',
+        appName: notification.app || 'Mac Test',
+        title: notification.title,
+        text: notification.body,
+        timestamp: Date.now(),
+        testNotification: true,
+        callType: notification.callType,
+        phoneNumber: notification.phoneNumber,
+        contactName: notification.contactName,
+      };
+
+      // Send to notification service
+      const NotificationService = (await import('./NotificationService')).default;
+      if (NotificationService.onNotificationCallback) {
+        NotificationService.onNotificationCallback(formattedNotification);
+        console.log('✅ Test notification processed successfully');
+      } else {
+        console.log('⚠️ No notification callback available');
+      }
+
+      // Also trigger a local notification to show it actually works
+      await NotificationService.sendTestNotification();
+      
+    } catch (error) {
+      console.error('❌ Error handling test notification from Mac:', error);
     }
   }
 

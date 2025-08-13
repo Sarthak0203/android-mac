@@ -1232,9 +1232,9 @@ const App = () => {
             </Modal>
 
             {/* Floating Action Button for Quick Call */}
-            {!activeCall && (
+            {/* {!activeCall && (
                 <TouchableOpacity
-                    className="absolute bottom-6 right-6 bg-green-500 rounded-full p-4 shadow-lg"
+                    className="absolute bottom-24 right-6 bg-green-500 rounded-full p-4 shadow-lg"
                     style={{
                         elevation: 8,
                         shadowColor: '#000',
@@ -1256,7 +1256,7 @@ const App = () => {
                 >
                     <Text className="text-white text-2xl">📞</Text>
                 </TouchableOpacity>
-            )}
+            )} */}
         </SafeAreaView>
     );
 };

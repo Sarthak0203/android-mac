@@ -105,9 +105,11 @@ class NotificationService {
         },
         trigger: { seconds: 1 },
       });
-      console.log('Test notification scheduled:', testData);
+      console.log('📱 Test notification scheduled:', testData);
+      return true;
     } catch (error) {
       console.warn('Failed to schedule test notification:', error);
+      return false;
     }
   }
 

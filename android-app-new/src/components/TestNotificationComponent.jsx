@@ -8,7 +8,7 @@ import {
   ScrollView,
   SafeAreaView 
 } from 'react-native';
-import { NotificationService } from '../services/NotificationService';
+import NotificationService from '../services/NotificationService';
 import WebSocketService from '../services/WebSocketService';
 
 const TestNotificationComponent = () => {
